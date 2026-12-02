@@ -13,6 +13,10 @@
       "path": "/workspaces/Aexum"
     },
     {
+      "name": "NodefusionPortal",
+      "path": "/workspaces/NodefusionPortal"
+    },
+    {
       "name": "NodefusionMockIDP",
       "path": "/workspaces/Nodefusion.Mock.Idp"
     }
