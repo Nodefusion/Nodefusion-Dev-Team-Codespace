@@ -9,7 +9,7 @@
     },
     "ghcr.io/microsoft/codespace-features/external-repository:latest": {
       "gitProvider": "azuredevops",
-      "cloneUrl": "https://dev.azure.com/Nodefusion/NodefusionITOps/_git/NodefusionITOps,https://dev.azure.com/Nodefusion/Aexum/_git/Aexum,https://dev.azure.com/Nodefusion/Internal/_git/Nodefusion.Mock.Idp,https://dev.azure.com/Nodefusion/Internal/_git/Nodefusion.Agents.Skills",
+      "cloneUrl": "https://dev.azure.com/Nodefusion/NodefusionITOps/_git/NodefusionITOps,https://dev.azure.com/Nodefusion/Aexum/_git/Aexum,https://dev.azure.com/Nodefusion/Internal/_git/Nodefusion.Mock.Idp,https://dev.azure.com/Nodefusion/Internal/_git/Nodefusion.Agents.Skills,https://dev.azure.com/Nodefusion/NodefusionPortal/_git/NodefusionPortal",
       "folder": "/workspaces"
     }
   },
@@ -23,9 +23,9 @@
 
   "postCreateCommand": "curl -fsSL https://claude.ai/install.sh | bash || true && dotnet dev-certs https || true && npm install -g playwright || true && playwright install --with-deps chromium || true",
 
-  "postStartCommand": "external-git config && while [ ! -f ~/ado-auth-helper ]; do echo 'Waiting for ADO auth...'; sleep 3; done && external-git clone && echo \"$SECRETS_JSON\" > /workspaces/NodefusionITOps/src/Nodefusion.NodefusionITOps/secrets.json && dotnet restore /workspaces/NodefusionITOps/src/Nodefusion.NodefusionITOps/Nodefusion.NodefusionITOps.csproj && echo \"$SECRETS_JSON_AEXUM\" > /workspaces/Aexum/src/Nodefusion.Aexum.WebApi/secrets.json && dotnet restore /workspaces/Aexum/src/Nodefusion.Aexum.WebApi/Nodefusion.Aexum.WebApi.csproj && dotnet restore /workspaces/Nodefusion.Mock.Idp && mkdir -p ~/.claude && cp /workspaces/Nodefusion.Agents.Skills/config/claude/settings.json ~/.claude/settings.json || true && cp /workspaces/Nodefusion.Agents.Skills/scripts/claude-run.sh /workspaces/claude-run.sh || true && chmod +x /workspaces/claude-run.sh || true && echo 'alias crun=\"/workspaces/claude-run.sh\"' >> ~/.bashrc || true",
-  
-  "forwardPorts": [5114, 7246, 44377, 44363, 5246, 5099],
+  "postStartCommand": "external-git config && while [ ! -f ~/ado-auth-helper ]; do echo 'Waiting for ADO auth...'; sleep 3; done && external-git clone && echo \"$SECRETS_JSON\" > /workspaces/NodefusionITOps/src/Nodefusion.NodefusionITOps/secrets.json && dotnet restore /workspaces/NodefusionITOps/src/Nodefusion.NodefusionITOps/Nodefusion.NodefusionITOps.csproj && echo \"$SECRETS_JSON_AEXUM\" > /workspaces/Aexum/src/Nodefusion.Aexum.WebApi/secrets.json && dotnet restore /workspaces/Aexum/src/Nodefusion.Aexum.WebApi/Nodefusion.Aexum.WebApi.csproj && echo \"$SECRETS_JSON_NFNPORTAL\" > /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi/secrets.json && dotnet restore /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi/Nodefusion.NodefusionPortal.WebApi.csproj && dotnet restore /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebAssembly/Nodefusion.NodefusionPortal.WebAssembly.csproj && dotnet restore /workspaces/Nodefusion.Mock.Idp && mkdir -p ~/.claude && cp /workspaces/Nodefusion.Agents.Skills/config/claude/settings.json ~/.claude/settings.json || true && cp /workspaces/Nodefusion.Agents.Skills/scripts/claude-run.sh /workspaces/claude-run.sh || true && chmod +x /workspaces/claude-run.sh || true && echo 'alias crun=\"/workspaces/claude-run.sh\"' >> ~/.bashrc || true",
+
+  "forwardPorts": [5114, 7246, 44377, 44363, 5246, 44351, 44322, 5083, 5099, 5098],
   "portsAttributes": {
     "5114": {
       "label": "ITOps HTTP",
@@ -50,8 +50,27 @@
       "label": "Aexum WebApi HTTP",
       "visibility": "public"
     },
+    "44351": {
+      "label": "Portal WebAssembly HTTPS",
+      "protocol": "https",
+      "visibility": "public"
+    },
+    "44322": {
+      "label": "Portal WebApi HTTPS",
+      "protocol": "https",
+      "visibility": "public"
+    },
+    "5083": {
+      "label": "Portal WebApi HTTP",
+      "visibility": "public"
+    },
     "5099": {
       "label": "Mock.IDP HTTPS",
+      "protocol": "https",
+      "visibility": "private"
+    },
+    "5098": {
+      "label": "Portal Downstream mock HTTPS",
       "protocol": "https",
       "visibility": "private"
     }
