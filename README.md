@@ -22,8 +22,18 @@ Runs on **every start**. Takes 2–5 minutes.
 Repositories cloned automatically:
 - NodefusionITOps — ITOps project
 - Aexum — Aexum project
+- NodefusionPortal — Nodefusion Portal (WebApi + Blazor WebAssembly)
 - Mock.IDP — Mock IDP for testing
 - Agents.Skills — Claude config and scripts
+
+### Secrets
+
+Secrets are stored as **Codespaces repository secrets** (repo Settings → Secrets and variables → Codespaces) and are written to disk on every start:
+
+- `SECRETS_JSON` → `/workspaces/NodefusionITOps/src/Nodefusion.NodefusionITOps/secrets.json`
+- `SECRETS_JSON_AEXUM` → `/workspaces/Aexum/src/Nodefusion.Aexum.WebApi/secrets.json`
+- `SECRETS_JSON_NFNPORTAL` → `/workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi/secrets.json`
+- To change a secret: edit it in GitHub Codespaces secrets, then Stop → Start the Codespace (no rebuild needed)
 
 ---
 
@@ -64,6 +74,36 @@ cd /workspaces/Aexum/src/Nodefusion.Aexum.WebApi
 dotnet run
 ```
 
+NodefusionPortal — start WebApi and WebAssembly in two separate terminals.
+
+Portal WebApi (https://localhost:44322, http://localhost:5083):
+```
+cd /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi
+dotnet run --launch-profile https
+```
+
+Portal WebAssembly (https://localhost:44351):
+```
+cd /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebAssembly
+dotnet run --launch-profile Nodefusion.NodefusionPortal.Portal
+```
+
+Verify Portal WebApi is running:
+```
+curl -k https://localhost:44322/api/swagger.json
+```
+
+- WebAssembly calls WebApi at `https://localhost:44322` and B2C redirects to `https://localhost:44351`; this works when the Codespace is opened in VS Code desktop (ports forwarded to your machine's localhost). In the browser version of Codespaces the `*.app.github.dev` URLs are not registered as redirect URIs — see Troubleshooting
+
+NodefusionPortal in mocking mode (offline, no Azure — uses Mock.IDP and the Downstream mock, four terminals):
+```
+cd /workspaces/Nodefusion.Mock.Idp/src/Nodefusion.Mock.Idp && dotnet run
+cd /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.Downstream && dotnet run
+cd /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi && dotnet run --launch-profile mocking-cli
+cd /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebAssembly && dotnet run -c Mocking --launch-profile mocking-cli
+```
+- `-c Mocking` is required for WebAssembly — the build configuration (not ASPNETCORE_ENVIRONMENT) selects the mocking appsettings
+
 Mock.IDP:
 ```
 cd /workspaces/Nodefusion.Mock.Idp/src/Nodefusion.Mock.Idp
@@ -86,14 +126,21 @@ dotnet test --filter "Category=Playwright"
 
 ### Ports
 
-View forwarded ports in the **Ports panel** in the bottom right. All listed ports are public:
+View forwarded ports in the **Ports panel** in the bottom right. Ports marked public:
 - 5114 — ITOps HTTP
 - 7246 — ITOps HTTPS
 - 44377 — Aexum WebAssembly
 - 44363 — Aexum WebApi HTTPS
 - 5246 — Aexum WebApi HTTP
+- 44351 — Portal WebAssembly HTTPS
+- 44322 — Portal WebApi HTTPS
+- 5083 — Portal WebApi HTTP
+
+Private (container only):
 - 5099 — Mock.IDP
-- The port used for login (e.g. 7246 or 44363) must be added as a redirect URI in the ADO/Entra app registration. Contact admin on first setup
+- 5098 — Portal Downstream mock
+
+- The port used for login (e.g. 7246, 44363 or 44351) must be added as a redirect URI in the ADO/Entra/B2C app registration. Contact admin on first setup
 
 ---
 
@@ -123,6 +170,18 @@ Timeout rules:
 - **Fix**:
   * Ctrl+Shift+P → Terminal: Create New Terminal in Editor Area
   * Manually run `external-git clone && external-git config`
+
+### NodefusionPortal folder missing after devcontainer update
+- **Symptom**: /workspaces/NodefusionPortal does not exist
+- **Cause**: the Codespace was created before NodefusionPortal was added to `cloneUrl`
+- **Fix**: Ctrl+Shift+P → **Codespaces: Rebuild Container** (or create a new Codespace)
+
+### Portal secrets.json missing or empty
+- **Cause**: `SECRETS_JSON_NFNPORTAL` is not set or is empty for this repository's Codespaces secrets
+- **Fix**:
+  1. Check the secret exists: `echo "$SECRETS_JSON_NFNPORTAL" | head -c 50`
+  2. Check the file: `cat /workspaces/NodefusionPortal/src/Nodefusion.NodefusionPortal.WebApi/secrets.json`
+  3. If the secret was just added, Stop → Start the Codespace so it is injected
 
 ### Recovery Mode
 - **Symptom**: screen shows "Your codespace is in recovery mode"
