@@ -171,6 +171,15 @@ Timeout rules:
   * Ctrl+Shift+P → Terminal: Create New Terminal in Editor Area
   * Manually run `external-git clone && external-git config`
 
+### Push / Publish Branch asks for username and password
+- **Symptom**: Source Control → Publish Branch (or `git push`) asks for a username/password for dev.azure.com, then `fatal: Authentication failed`
+- **Cause**: the repository was cloned after `external-git config` ran, so git in that repository is not set up to use the ADO auth helper (typical for a repository newly added to `cloneUrl`)
+- **Fix**:
+  1. Cancel the username/password prompt — there is no password to enter
+  2. In a terminal run `external-git config`
+  3. Run Publish Branch / Push again from Source Control
+- postStartCommand now runs `external-git config` again after `external-git clone`, so newly added repositories are configured automatically on the next start
+
 ### NodefusionPortal folder missing after devcontainer update
 - **Symptom**: /workspaces/NodefusionPortal does not exist
 - **Cause**: the Codespace was created before NodefusionPortal was added to `cloneUrl`
