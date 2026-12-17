@@ -16,8 +16,7 @@ Runs on **every start**. Takes 2–5 minutes.
 - Clones ADO repositories into /workspaces/
 - Copies secrets.json into projects
 - Runs dotnet restore for all projects
-- Copies Claude permissions and crun script
-- Sets up crun alias
+- Copies Claude permissions and claude-run.sh script
 
 Repositories cloned automatically:
 - NodefusionITOps — ITOps project
@@ -152,9 +151,13 @@ Private (container only):
 
 ---
 
-## crun — How It Works
+## claude-run.sh — How It Works
 
-`crun` is an alias for `/workspaces/claude-run.sh`. It runs Claude in autonomous mode and automatically shuts down the Codespace when Claude finishes the task or on timeout.
+```
+/workspaces/claude-run.sh "your task"
+```
+
+`/workspaces/claude-run.sh` runs Claude in autonomous mode and automatically shuts down the Codespace when Claude finishes the task or on timeout.
 
 Timeout rules:
 - **16 h** — hard limit, shuts down regardless
@@ -205,11 +208,11 @@ Timeout rules:
 - **Cause**: launch.json or tasks.json has an incorrect path, missing `src/`
 - **Fix**: verify `.vscode/launch.json` and `.vscode/tasks.json` use `${workspaceFolder}/src/...` in all paths
 
-### crun not available
+### claude-run.sh not available
 ```
-source ~/.bashrc
-# or directly
-/workspaces/claude-run.sh "your task"
+# copy the script again and make it executable
+cp /workspaces/Nodefusion.Agents.Skills/scripts/claude-run.sh /workspaces/claude-run.sh
+chmod +x /workspaces/claude-run.sh
 ```
 
 ### dotnet not available
