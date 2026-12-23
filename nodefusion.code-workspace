@@ -1,24 +1,19 @@
 {
   "folders": [
     {
-      "name": "⚙️ Devcontainer",
-      "path": "/workspaces/Nodefusion-Dev-Team-Codespace"
+      "path": "../Nodefusion-Dev-Team-Codespace"
     },
     {
-      "name": "NodefusionITOps",
-      "path": "/workspaces/NodefusionITOps"
+      "path": "../NodefusionITOps"
     },
     {
-      "name": "Aexum",
-      "path": "/workspaces/Aexum"
+      "path": "../Aexum"
     },
     {
-      "name": "NodefusionPortal",
-      "path": "/workspaces/NodefusionPortal"
+      "path": "../Nodefusion.Mock.Idp"
     },
     {
-      "name": "NodefusionMockIDP",
-      "path": "/workspaces/Nodefusion.Mock.Idp"
+      "path": "../NodefusionPortal"
     }
   ],
   "settings": {
