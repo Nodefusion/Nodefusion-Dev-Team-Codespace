@@ -82,14 +82,34 @@
       "repositories": {
         "Nodefusion/*": {
           "permissions": {
+            "actions": "write",
+            "checks": "write",
             "contents": "write",
+            "deployments": "write",
+            "discussions": "write",
             "issues": "write",
-            "pull_requests": "write"
+            "packages": "read",
+            "pages": "write",
+            "pull_requests": "write",
+            "repository_projects": "write",
+            "statuses": "write",
+            "workflows": "write"
           }
         },
         "hkusulja/*": {
           "permissions": {
-            "contents": "write"
+            "actions": "write",
+            "checks": "write",
+            "contents": "write",
+            "deployments": "write",
+            "discussions": "write",
+            "issues": "write",
+            "packages": "read",
+            "pages": "write",
+            "pull_requests": "write",
+            "repository_projects": "write",
+            "statuses": "write",
+            "workflows": "write"
           }
         }
       }
