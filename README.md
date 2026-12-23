@@ -15,7 +15,7 @@ Runs **once** on first Codespace creation. Takes 5–10 minutes.
 Runs on **every start**. Takes 2–5 minutes.
 
 - Waits for ADO auth helper to be ready
-- Clones ADO repositories into /workspaces/
+- Clones ADO repositories into /workspaces/ only if they are not already there. Existing repositories are skipped (no pull, no changes to local work or branches). This runs here and not in postCreateCommand because ADO sign-in is not available during creation
 - Copies secrets.json into projects
 - Runs dotnet restore for all projects
 - Copies Claude permissions and claude-run.sh script
