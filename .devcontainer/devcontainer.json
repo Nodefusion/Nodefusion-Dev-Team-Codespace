@@ -78,6 +78,15 @@
   },
 
   "customizations": {
+    "codespaces": {
+      "repositories": {
+        "Nodefusion/*": {
+          "permissions": {
+            "contents": "write"
+          }
+        }
+      }
+    },
     "vscode": {
       "settings": {
         "terminal.integrated.cwd": "/workspaces"
