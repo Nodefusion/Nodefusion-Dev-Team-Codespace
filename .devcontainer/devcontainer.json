@@ -82,6 +82,13 @@
       "repositories": {
         "Nodefusion/*": {
           "permissions": {
+            "contents": "write",
+            "issues": "write",
+            "pull_requests": "write"
+          }
+        },
+        "hkusulja/*": {
+          "permissions": {
             "contents": "write"
           }
         }
